@@ -1,0 +1,63 @@
+{
+  // Imperial Crimson Lacquer & Burnished Gold dark theme (Hagemi Palace v1.0).
+  "id": "hagemi-palace-dark",
+  "label": "Hagemi Palace",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1b0e12",
+    "foreground": "#f5ebd9",
+    "primary": "#f0c45e",
+    "primaryForeground": "#1c0d0a",
+    "codeForeground": "#f7d27a",
+    "sidebar": "#2a1115",
+    "card": "#36171b",
+    "homeGlow": "#f0c45e52",
+    "border": "#f0c4646e",
+    "cardBorder": "#f5cd7599",
+    "link": "#8fd0f5",
+    "success": "#7ed6aa",
+    "warning": "#f5be66",
+    "error": "#f57c72",
+    "sidebarStrong": "#210c10",
+    "cardStrong": "#421d22",
+    "borderStrong": "#f5cd7599",
+    "cardBorderStrong": "#fae09bcc"
+  },
+  "syntax": {
+    "comment": "#b09a8e",
+    "punctuation": "#d1c0ad",
+    "property": "#95d0f5",
+    "deleted": "#f57c72",
+    "inserted": "#7ed6aa",
+    "tag": "#f58a7b",
+    "constant": "#f5be66",
+    "number": "#f7ca7e",
+    "string": "#94ddb9",
+    "attrName": "#f0c878",
+    "builtin": "#8cd0f5",
+    "operator": "#e5a8ce",
+    "variable": "#f5ebd9",
+    "attrValue": "#a4e2be",
+    "keyword": "#c4b4fc",
+    "function": "#f7d282",
+    "className": "#faa89b",
+    "regex": "#f29cc0"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home.jpg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/chat.jpg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chatColumn": {
+      "src": "assets/chat-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
