@@ -25,9 +25,10 @@
   const STYLE_ID = 'agy-palace-chrome-style';
   const SEAL_ID = 'agy-palace-seal-toggle';
   const TOP_ID = 'agy-palace-top-beam';
+  const LEFT_PILLAR_ID = 'agy-palace-left-pillar';
   const RIGHT_PILLAR_ID = 'agy-palace-right-pillar';
 
-  [STYLE_ID, SEAL_ID, TOP_ID, RIGHT_PILLAR_ID].forEach((id) => {
+  [STYLE_ID, SEAL_ID, TOP_ID, LEFT_PILLAR_ID, RIGHT_PILLAR_ID].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
@@ -158,67 +159,33 @@ html[data-agy-palace="on"] samp {
 html[data-agy-palace="on"] #${TOP_ID} { display: block; }
 
 /* =====================================================================
- * 2. Left Sidebar Main Dragon Pillar (34px) + Active Plaque
+ * 2. Symmetrical FIXED Left & Right Dragon Pillars (always visible!)
  * ===================================================================== */
-html[data-agy-palace="on"] [data-palace-sidebar="1"] {
-  position: relative !important;
-  padding-left: 36px !important;
-  background: linear-gradient(180deg, rgba(42, 13, 17, 0.97), rgba(24, 8, 11, 0.98)) !important;
-  border-right: 1.5px solid rgba(240, 196, 94, 0.52) !important;
-  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.45) !important;
-}
-html[data-agy-palace="on"] [data-palace-sidebar="1"]::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 34px;
-  background-image: url("${PILLAR_IMG}");
-  background-repeat: repeat-y;
-  background-size: 34px auto;
-  background-position: center;
-  pointer-events: none;
-  z-index: 2;
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.58);
-}
-html[data-agy-palace="on"] [data-palace-sidebar="1"]::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 34px;
-  height: 14px;
-  background: linear-gradient(180deg, #fae09b, #9e6d24 58%, #4a1216);
-  border-bottom: 1.5px solid #fae09b;
-  pointer-events: none;
-  z-index: 3;
-}
-html[data-agy-palace="on"] [data-palace-active-row="1"] {
-  border-left: 3px solid #f0c45e !important;
-  box-shadow: inset 0 0 0 1px rgba(240, 196, 94, 0.34), inset 0 0 18px rgba(184, 51, 40, 0.24) !important;
-  background: linear-gradient(90deg, rgba(168, 45, 36, 0.38), rgba(66, 29, 34, 0.65)) !important;
-}
-
-/* =====================================================================
- * 3. Symmetrical Far-Right Dragon Pillar (22px)
- * ===================================================================== */
+#${LEFT_PILLAR_ID},
 #${RIGHT_PILLAR_ID} {
   position: fixed;
   top: 0;
   bottom: 0;
-  right: 0;
-  width: 22px;
+  width: 24px;
   pointer-events: none;
   z-index: 890;
   background-image: url("${PILLAR_IMG}");
   background-repeat: repeat-y;
-  background-size: 22px auto;
+  background-size: 24px auto;
   background-position: center;
-  border-left: 1px solid rgba(240, 196, 94, 0.48);
-  box-shadow: -3px 0 14px rgba(0, 0, 0, 0.52);
   display: none;
 }
+#${LEFT_PILLAR_ID} {
+  left: 0;
+  border-right: 1px solid rgba(240, 196, 94, 0.55);
+  box-shadow: 3px 0 14px rgba(0, 0, 0, 0.55);
+}
+#${RIGHT_PILLAR_ID} {
+  right: 0;
+  border-left: 1px solid rgba(240, 196, 94, 0.55);
+  box-shadow: -3px 0 14px rgba(0, 0, 0, 0.55);
+}
+#${LEFT_PILLAR_ID}::after,
 #${RIGHT_PILLAR_ID}::after {
   content: "";
   position: absolute;
@@ -229,10 +196,24 @@ html[data-agy-palace="on"] [data-palace-active-row="1"] {
   background: linear-gradient(180deg, #fae09b, #9e6d24 60%, #4a1216);
   border-bottom: 1px solid #fae09b;
 }
+html[data-agy-palace="on"] #${LEFT_PILLAR_ID},
 html[data-agy-palace="on"] #${RIGHT_PILLAR_ID} { display: block; }
+
+/* Keep expanded left sidebar content clear of the fixed left pillar */
+html[data-agy-palace="on"] [data-palace-sidebar="1"] {
+  padding-left: 26px !important;
+  background: linear-gradient(180deg, rgba(42, 13, 17, 0.97), rgba(24, 8, 11, 0.98)) !important;
+  border-right: 1.5px solid rgba(240, 196, 94, 0.52) !important;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.45) !important;
+}
+html[data-agy-palace="on"] [data-palace-active-row="1"] {
+  border-left: 3px solid #f0c45e !important;
+  box-shadow: inset 0 0 0 1px rgba(240, 196, 94, 0.34), inset 0 0 18px rgba(184, 51, 40, 0.24) !important;
+  background: linear-gradient(90deg, rgba(168, 45, 36, 0.38), rgba(66, 29, 34, 0.65)) !important;
+}
 html[data-agy-palace="on"] [data-palace-right="1"] {
   border-left: 1px solid rgba(240, 196, 94, 0.28) !important;
-  padding-right: 22px !important;
+  padding-right: 24px !important;
 }
 
 /* =====================================================================
@@ -383,10 +364,17 @@ html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-
     0 14px 36px rgba(0, 0, 0, 0.62) !important;
 }
 
-/* v1.0 FIX #1: Force ALL text inside yellow edict (including inline-colored tok/s!) to crisp dark ink */
+/* v1.0.1 FIX #1: Force ALL text inside yellow edict (incl. -webkit-text-fill-color / inline styles!) */
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]):not([data-palace-send="1"] *) {
   color: #241206 !important;
+  -webkit-text-fill-color: #241206 !important;
   caret-color: #9e221b !important;
+  text-shadow: none !important;
+  mix-blend-mode: normal !important;
+}
+html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]) > span,
+html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]) > div {
+  opacity: 1 !important;
 }
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] svg:not([data-palace-send="1"] svg) {
   color: #46230a !important;
@@ -426,30 +414,35 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
 }
 
 /* =====================================================================
- * 5. Clickable Imperial Seal Toggle (opts out of Electron drag region!)
+ * 5. Floating Imperial Seal Chop (bottom-right, zero top-bar collision!)
  * ===================================================================== */
 #${SEAL_ID} {
   position: fixed;
-  top: 7px;
-  right: 248px;
+  bottom: 18px;
+  right: 34px;
+  width: 30px;
+  height: 30px;
   z-index: 2147483647;
   -webkit-app-region: no-drag !important;
   app-region: no-drag !important;
   pointer-events: auto !important;
-  padding: 2px 10px;
-  border-radius: 4px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
   border: 1.5px solid #f5d27a;
   background: linear-gradient(180deg, #c2362a, #7d1a14);
   color: #fae8be;
   font-family: var(--palace-display-font);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.1em;
   cursor: pointer;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(250, 224, 155, 0.25);
   user-select: none;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
 }
-#${SEAL_ID}:hover { filter: brightness(1.14); transform: translateY(-1px); }
+#${SEAL_ID}:hover { filter: brightness(1.14); transform: translateY(-2px); }
 `;
 
   const styleEl = document.createElement('style');
@@ -460,6 +453,10 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
   const topBeam = document.createElement('div');
   topBeam.id = TOP_ID;
   document.body.appendChild(topBeam);
+
+  const leftPillar = document.createElement('div');
+  leftPillar.id = LEFT_PILLAR_ID;
+  document.body.appendChild(leftPillar);
 
   const rightPillar = document.createElement('div');
   rightPillar.id = RIGHT_PILLAR_ID;
