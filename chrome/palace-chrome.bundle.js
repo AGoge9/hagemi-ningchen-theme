@@ -127,10 +127,17 @@ html[data-agy-palace="on"][data-agy-font="song"] {
   --ag-host-font-family: var(--palace-body-font);
 }
 html[data-agy-palace="on"][data-agy-font="kai"] {
-  --palace-body-font: "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "LXGW WenKai Medium", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "STFangsong", serif;
+  --palace-body-font: "LXGW WenKai Medium", "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "STFangsong", serif;
   --font-sans: var(--palace-body-font);
   --default-font-family: var(--palace-body-font);
   --ag-host-font-family: var(--palace-body-font);
+  --ag-host-font-weight: 500;
+}
+html[data-agy-palace="on"][data-agy-font="kai"] body,
+html[data-agy-palace="on"][data-agy-font="kai"] :is(p, li, h1, h2, h3, h4, h5, h6, a, button, label, input, textarea, [data-lexical-editor="true"], [data-lexical-editor="true"] *):not(pre):not(code):not(kbd):not(samp):not(pre *):not(code *),
+html[data-agy-palace="on"][data-agy-font="kai"] span:not(pre *):not(code *) {
+  font-weight: 500 !important;
+  -webkit-text-stroke: 0.16px currentColor;
 }
 html[data-agy-palace="on"] body,
 html[data-agy-palace="on"] :is(p, li, h1, h2, h3, h4, h5, h6, a, button, label, input, textarea, [data-lexical-editor="true"], [data-lexical-editor="true"] *):not(pre):not(code):not(kbd):not(samp):not(pre *):not(code *),
@@ -236,6 +243,24 @@ html[data-agy-palace="on"] [data-palace-right="1"] {
 /* =====================================================================
  * 4. Authentic Imperial Edict Composer (v1.0 contrast fixes!)
  * ===================================================================== */
+/* Remove outer .surface-composer shell & stray sibling overlay peeking behind rollers */
+html[data-agy-palace="on"] .surface-composer,
+html[data-agy-palace="on"] :has(> .surface-composer-card[data-chat-mention-drop-target]) {
+  background: transparent !important;
+  border: none !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html[data-agy-palace="on"] .surface-composer > .pointer-events-none.absolute.inset-0 {
+  display: none !important;
+}
+html[data-agy-palace="on"] :has(> div > .surface-composer-card[data-chat-mention-drop-target]) {
+  overflow: visible !important;
+}
 html[data-agy-palace="on"] .surface-composer-card[data-chat-mention-drop-target] {
   position: relative !important;
   overflow: visible !important;
@@ -344,21 +369,21 @@ html[data-agy-palace="on"][data-agy-edict="yellow"] .agy-palace-watermark { disp
   text-shadow: 0 1px 0 rgba(255, 240, 185, 0.45);
 }
 
-/* YELLOW writing surface (extra bottom padding in v1.0!) */
+/* YELLOW writing surface (extra bottom padding + calmer center parchment veil for crisp ink!) */
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] {
   padding: 11px 46px 12px 48px !important;
   background:
     linear-gradient(90deg,
-      rgba(96, 52, 8, 0.42) 0%,
+      rgba(96, 52, 8, 0.40) 0%,
       rgba(120, 68, 12, 0.14) 5%,
-      rgba(255, 246, 206, 0.24) 22%,
-      rgba(255, 246, 206, 0.28) 50%,
-      rgba(255, 246, 206, 0.22) 78%,
+      rgba(255, 246, 210, 0.44) 18%,
+      rgba(255, 248, 216, 0.50) 50%,
+      rgba(255, 246, 210, 0.44) 82%,
       rgba(120, 68, 12, 0.14) 95%,
-      rgba(96, 52, 8, 0.42) 100%),
-    linear-gradient(180deg, rgba(168, 118, 22, 0.20) 0%, rgba(255, 242, 184, 0.05) 14%, rgba(255, 242, 184, 0.05) 86%, rgba(140, 92, 16, 0.26) 100%),
+      rgba(96, 52, 8, 0.40) 100%),
+    linear-gradient(180deg, rgba(168, 118, 22, 0.18) 0%, rgba(255, 246, 206, 0.12) 14%, rgba(255, 246, 206, 0.12) 86%, rgba(140, 92, 16, 0.24) 100%),
     url("${SILK_IMG}") center / cover no-repeat !important;
-  background-color: #ecd078 !important;
+  background-color: #f0d788 !important;
   border-top: 1.5px solid #b8821d !important;
   border-bottom: 1.5px solid #966814 !important;
   border-left: none !important;
@@ -367,11 +392,11 @@ html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-
     inset 0 2px 6px rgba(102, 56, 8, 0.28),
     inset 0 -2px 6px rgba(102, 56, 8, 0.30),
     0 12px 32px rgba(0, 0, 0, 0.56) !important;
-  color: #241206 !important;
-  --foreground: #241206;
-  --color-foreground: #241206;
-  --muted-foreground: #543010;
-  --color-muted-foreground: #543010;
+  color: #1c0c04 !important;
+  --foreground: #1c0c04;
+  --color-foreground: #1c0c04;
+  --muted-foreground: #46250a;
+  --color-muted-foreground: #46250a;
 }
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target]:focus-within {
   box-shadow:
@@ -381,13 +406,20 @@ html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-
     0 14px 36px rgba(0, 0, 0, 0.62) !important;
 }
 
-/* v1.0.1 FIX #1: Force ALL text inside yellow edict (incl. -webkit-text-fill-color / inline styles!) */
+/* v1.0.2 FIX: Crisp sumi ink + Medium weight (overrides host 350!) + subtle warm paper lift */
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]):not([data-palace-send="1"] *) {
-  color: #241206 !important;
-  -webkit-text-fill-color: #241206 !important;
+  color: #1c0c04 !important;
+  -webkit-text-fill-color: #1c0c04 !important;
   caret-color: #9e221b !important;
-  text-shadow: none !important;
+  text-shadow: 0 0 1px rgba(255, 248, 220, 0.65), 0 1px 0 rgba(255, 248, 220, 0.50) !important;
   mix-blend-mode: normal !important;
+}
+html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] [data-lexical-editor="true"],
+html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] [data-lexical-editor="true"] * {
+  font-family: "LXGW WenKai Medium", "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "Kaiti SC", "STKaiti", "KaiTi", serif !important;
+  font-weight: 600 !important;
+  -webkit-text-stroke: 0.28px #1a0b03;
+  letter-spacing: 0.02em;
 }
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]) > span,
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] :not([data-palace-send="1"]) > div {
@@ -415,7 +447,9 @@ html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-
 html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] [data-palace-send="1"] svg {
   color: #fae6b8 !important;
   stroke: #fae6b8 !important;
-  fill: #fae6b8 !important;
+}
+html[data-agy-palace="on"][data-agy-edict="yellow"] .surface-composer-card[data-chat-mention-drop-target] [data-palace-send="1"] svg {
+  filter: brightness(0) invert(0.92) sepia(0.32) saturate(1.4) hue-rotate(-8deg) !important;
 }
 
 /* DARK edict writing surface (right-click toggle) */
