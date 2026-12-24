@@ -86,6 +86,13 @@
     ['Context Summary', '\u594f\u6298\u6c47\u603b'],           // 
     ['Pinned', '\u5fa1\u6279\u7f6e\u9876'],                    // 
     ['Idle', '\u5019\u65e8\u4e2d'],                            // 
+    ['Running', '\u529e\u5dee\u4e2d'],                         // 
+    ['Ready', '\u5019\u65e8'],                                 // 
+    ['Working', '\u529e\u7406\u4e2d'],                         // 
+    ['Thinking', '\u63a8\u6f14\u4e2d'],                        // 
+    ['Recent', '\u8fd1\u594f'],                                // 
+    ['Projects', '\u7586\u57df'],                              // 
+    ['Settings', '\u5185\u5e9c'],                              // 
     ['Review', '\u6279\u9605'],                                // 
     ['Open File', '\u5c55\u9605\u5377\u5b97'],                 // 
     ['Terminal', '\u519b\u673a\u5904\u7ec8\u7aef'],            // 
@@ -102,30 +109,40 @@
 
   const CSS = `
 /* =====================================================================
- * 0. CJK Typography Presets (body stays clean; display uses Kaiti)
+ * 0. CJK Typography Presets (overrides Tailwind --default-font-family too!)
  * ===================================================================== */
 html[data-agy-palace="on"] {
-  --palace-display-font: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
+  --palace-display-font: "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
 }
 html[data-agy-palace="on"][data-agy-font="hei"] {
-  --font-sans: "LXGW WenKai Screen", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Source Han Sans SC", system-ui, sans-serif;
-  --ag-host-font-family: "LXGW WenKai Screen", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Source Han Sans SC", system-ui, sans-serif;
+  --palace-body-font: "LXGW WenKai Screen", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Source Han Sans SC", system-ui, sans-serif;
+  --font-sans: var(--palace-body-font);
+  --default-font-family: var(--palace-body-font);
+  --ag-host-font-family: var(--palace-body-font);
 }
 html[data-agy-palace="on"][data-agy-font="song"] {
-  --font-sans: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --ag-host-font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --palace-body-font: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: var(--palace-body-font);
+  --default-font-family: var(--palace-body-font);
+  --ag-host-font-family: var(--palace-body-font);
 }
 html[data-agy-palace="on"][data-agy-font="kai"] {
-  --font-sans: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "STFangsong", serif;
-  --ag-host-font-family: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "STFangsong", serif;
+  --palace-body-font: "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "LXGW WenKai Medium", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "STFangsong", serif;
+  --font-sans: var(--palace-body-font);
+  --default-font-family: var(--palace-body-font);
+  --ag-host-font-family: var(--palace-body-font);
 }
-html[data-agy-palace="on"] body {
-  font-family: var(--font-sans) !important;
+html[data-agy-palace="on"] body,
+html[data-agy-palace="on"] :is(p, li, h1, h2, h3, h4, h5, h6, a, button, label, input, textarea, [data-lexical-editor="true"], [data-lexical-editor="true"] *):not(pre):not(code):not(kbd):not(samp):not(pre *):not(code *),
+html[data-agy-palace="on"] span:not(pre *):not(code *) {
+  font-family: var(--palace-body-font) !important;
 }
 html[data-agy-palace="on"] pre,
 html[data-agy-palace="on"] code,
 html[data-agy-palace="on"] kbd,
-html[data-agy-palace="on"] samp {
+html[data-agy-palace="on"] samp,
+html[data-agy-palace="on"] pre *,
+html[data-agy-palace="on"] code * {
   font-family: var(--font-mono, "Google Sans Code", "Cascadia Code", Consolas, monospace) !important;
 }
 
@@ -689,5 +706,5 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
     },
   };
 
-  window.__PALACE__.on({ edict: 'yellow', font: 'hei', lang: 'zh' });
+  window.__PALACE__.on({ edict: 'yellow', font: 'kai', lang: 'zh' });
 })();
