@@ -31,19 +31,7 @@ python chrome/install.py --install-theme
 
 ---
 
-## 可选：启用完整「双龙柱 + 明黄圣旨 + 中文界面」热预览
 
-> 仅在本地 DevTools 临时注入，`Ctrl+R` 刷新即还原，不改动 `app.asar`。
-
-1. 完全退出 Antigravity，带调试端口重开（Windows PowerShell）：
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" --remote-debugging-port=9222
-   ```
-2. Chrome/Edge 访问 `chrome://inspect/#devices` → 勾选 `Discover network targets` 并添加 `localhost:9222` → 点 Antigravity 目标的 **inspect**。
-3. 复制脚本到剪贴板并贴进 DevTools **Console** 回车：
-   ```powershell
-   Get-Content -Raw -Encoding UTF8 "chrome\palace-chrome.bundle.js" | Set-Clipboard
-   ```
 
 常用控制：
 - **左键点右下角 `御` 印章**：开关朝会皮肤与中文文案
