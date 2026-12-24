@@ -102,7 +102,114 @@
     ['Background Tasks', '\u5019\u547d\u5dee\u4e8b'],          // 候命差事
     ['See all', '\u6089\u6570\u5fa1\u89c8'],                   // 悉数御览
     ['Open IDE', '\u5f00\u5e9c\u6cbb\u4e8b'],                  // 开府治事
+    ['This Computer', '\u5fa1\u524d\u672c\u673a'],             // 御前本机
+    ['No Project', '\u672a\u5b9a\u7586\u57df'],                // 未定疆域
+    ['Auto', '\u81ea\u884c\u88c1\u593a'],                      // 自行裁夺
+    ['Turbo', '\u6781\u901f'],                                 // 极速
+    ['Fast', '\u75be\u884c'],                                  // 疾行
+    ['Normal', '\u5e38\u89c4'],                                // 常规
+    ['Strict', '\u4e25\u683c'],                                // 严格
+    ['Default', '\u9ed8\u8ba4'],                               // 默认
+    ['now', '\u65b9\u624d'],                                   // 方才
+    ['Today', '\u4eca\u65e5'],                                 // 今日
+    ['High', '\u9ad8'],                                        // 高
+    ['Medium', '\u4e2d'],                                      // 中
+    ['Low', '\u4f4e'],                                         // 低
+    ['Extra', '\u6781'],                                       // 极
+    ['Cancel', '\u6682\u6b62'],                                // 暂止
+    ['Stop', '\u6682\u6b62'],                                  // 暂止
+    ['Send', '\u964d\u65e8'],                                  // 降旨
+    ['Copy', '\u8a8a\u5f55'],                                  // 誊录
+    ['Edit', '\u4fee\u6539'],                                  // 修改
+    ['Delete', '\u5220\u9664'],                                // 删除
+    ['Close', '\u5173\u95ed'],                                 // 关闭
+    ['Open', '\u5f00\u542f'],                                  // 开启
+    ['Save', '\u5b58\u6863'],                                  // 存档
+    ['Search', '\u68c0\u7d22'],                                // 检索
+    ['Installed', '\u5df2\u88c5'],                             // 已装
+    ['Marketplace', '\u767e\u5de5\u5e02\u96c6'],               // 百工市集
+    ['Artifacts', '\u594f\u7ae0'],                             // 奏章
+    ['Files Changed', '\u5377\u5b97\u53d8\u52a8'],             // 卷宗变动
+    ['Tasks', '\u5dee\u4e8b'],                                 // 差事
+    ['New Tab', '\u65b0\u5377'],                               // 新卷
+    ['Hide', '\u6536\u8d77'],                                  // 收起
+    ['Show', '\u5c55\u5f00'],                                  // 展开
+    // Model names & thinking tiers (per user preference: 氦基米 · 高 / 高人 / 中 / 低)
+    ['Gemini Helium', '\u6c26\u57fa\u7c73'],                   // 氦基米
+    ['Gemini Neon', '\u6c16\u57fa\u7c73'],                     // 氖基米
+    ['Gemini Carbon', '\u78b3\u57fa\u7c73'],                   // 碳基米
+    ['Gemini Hydrogen', '\u6c22\u57fa\u7c73'],                 // 氢基米
+    ['Orchestrator', '\u5185\u9601'],                          // 内阁
+    ['XHigh', '\u9ad8\u4eba'],                                 // 高人
+    ['xhigh', '\u9ad8\u4eba'],                                 // 高人
+    ['Extra High', '\u9ad8\u4eba'],                            // 高人
+    // Model popover menu
+    ['Model', '\u90e8\u81e3\u540d\u5f55'],                     // 部臣名录
+    ['New', '\u65b0\u664b'],                                   // 新晋
+    ['Thinking effort', '\u63a8\u6f14\u5fc3\u529b'],           // 推演心力
+    ['View Usage', '\u67e5\u770b\u989d\u5ea6'],                // 查看额度
+    ['Higher limits on AI Ultra', '\u5347\u54c1\u53ef\u4eab\u66f4\u9ad8\u989d\u5ea6'], // 升品可享更高额度
+    ['Upgrade to AI Ultra', '\u664b\u5347 Ultra'],             // 晋升 Ultra
+    ['Model Providers', '\u6a21\u578b\u6765\u6e90'],           // 模型来源
+    // Additional visible labels caught by DOM scan
+    ['Agent said', '\u81e3\u594f\u66f0'],                      // 臣奏曰
+    ['You said', '\u5723\u8c15\u66f0'],                        // 圣谕曰
+    ['Conversation Log', '\u594f\u5bf9\u5b9e\u5f55'],          // 奏对实录
+    ['just now', '\u65b9\u624d'],                              // 方才
+    // Tooltips / aria-labels
+    ['Add Context', '\u6dfb\u9644\u5377\u5b97'],               // 添附卷宗
+    ['Application Menu', '\u5bab\u95e8\u603b\u89c8'],          // 宫门总览
+    ['Archive conversation', '\u5f52\u6863\u6b64\u594f'],      // 归档此奏
+    ['At mention code block', '\u5f15\u7528\u6b64\u6bb5\u4ee3\u7801'], // 引用此段代码
+    ['Bad response', '\u6b20\u59a5'],                          // 欠妥
+    ['Good response', '\u751a\u5584'],                         // 甚善
+    ['Copy code', '\u8a8a\u5f55\u4ee3\u7801'],                 // 誊录代码
+    ['Context details', '\u594f\u6298\u8be6\u60c5'],           // 奏折详情
+    ['Create New Project', '\u5f00\u8f9f\u65b0\u7586'],        // 开辟新疆
+    ['Customize Sidebar', '\u5b9a\u5236\u4fa7\u680f'],         // 定制侧栏
+    ['Fork Conversation', '\u5206\u51fa\u65b0\u8bae'],         // 分出新议
+    ['Go Back', '\u8fd4\u56de'],                               // 返回
+    ['Go Forward', '\u524d\u8fdb'],                            // 前进
+    ['Minimize', '\u6700\u5c0f\u5316'],                        // 最小化
+    ['Restore', '\u8fd8\u539f'],                               // 还原
+    ['More actions', '\u66f4\u591a\u64cd\u4f5c'],              // 更多操作
+    ['More options', '\u66f4\u591a\u9009\u9879'],              // 更多选项
+    ['Open context sidebar', '\u5c55\u5f00\u594f\u6298\u680f'], // 展开奏折栏
+    ['Pin conversation', '\u5fa1\u6279\u7f6e\u9876'],          // 御批置顶
+    ['Unpin conversation', '\u64a4\u9664\u7f6e\u9876'],        // 撤除置顶
+    ['Pinned Actions', '\u5e38\u9a7b\u6555\u4ee4'],            // 常驻敕令
+    ['Record voice memo', '\u53e3\u8c15\u5f55\u97f3'],         // 口谕录音
+    ['Start Voice mode', '\u542f\u53e3\u8c15\u6a21\u5f0f'],    // 启口谕模式
+    ['Search Conversations', '\u68c0\u7d22\u65e7\u594f'],      // 检索旧奏
+    ['Toggle Overview Panel', '\u5f00\u5173\u603b\u89c8\u680f'], // 开关总览栏
+    ['Toggle Side Panel', '\u5f00\u5173\u4fa7\u680f'],         // 开关侧栏
+    ['Toggle Sidebar', '\u5f00\u5173\u5de6\u680f'],            // 开关左栏
+    ['Switch to compact Overview mode', '\u5207\u81f3\u7cbe\u7b80\u603b\u89c8'], // 切至精简总览
+    ['Undo to this point', '\u56de\u6eaf\u81f3\u6b64'],        // 回溯至此
+    ['Speed & turn details', '\u901f\u7387\u4e0e\u8f6e\u6b21'], // 速率与轮次
+    ['Token usage & cache stats', '\u5b57\u6570\u4e0e\u7f13\u5b58\u7edf\u8ba1'], // 字数与缓存统计
+    ['Current pool quota & consumption pace summary', '\u5f53\u524d\u989d\u5ea6\u4e0e\u6d88\u8017\u901f\u89c8'], // 当前额度与消耗速览
   ]);
+
+  function translateModelPhrase(s) {
+    return s
+      .replace(/\bGemini\s+Helium\b/gi, '\u6c26\u57fa\u7c73')
+      .replace(/\bGemini\s+Neon\b/gi, '\u6c16\u57fa\u7c73')
+      .replace(/\bGemini\s+Carbon\b/gi, '\u78b3\u57fa\u7c73')
+      .replace(/\bGemini\s+Hydrogen\b/gi, '\u6c22\u57fa\u7c73')
+      .replace(/\bOrchestrator\b/gi, '\u5185\u9601')
+      .replace(/\b(Extra\s+High|XHigh|xhigh|Extra)\b/gi, '\u9ad8\u4eba')
+      .replace(/\bHigh\b/g, '\u9ad8')
+      .replace(/\bMedium\b/g, '\u4e2d')
+      .replace(/\bLow\b/g, '\u4f4e');
+  }
+
+  const GREETINGS_ZH = [
+    '\u965b\u4e0b\u9a7e\u5230\uff0c\u8bf7\u964d\u65e8\u3002',                // 陛下驾到，请降旨。
+    '\u81e3\u54c8\u57fa\u7c73\u7387\u767e\u5b98\u5019\u65e8\u3002',          // 臣哈基米率百官候旨。
+    '\u65e9\u671d\u5df2\u542f\uff0c\u8bf7\u965b\u4e0b\u5fa1\u89c8\u3002',    // 早朝已启，请陛下御览。
+  ];
+  const PICKED_GREETING_ZH = GREETINGS_ZH[Math.floor(Math.random() * GREETINGS_ZH.length)];
 
   const PLACEHOLDER_ZH = '\u965b\u4e0b\u8bf7\u5728\u6b64\u62df\u65e8\uff08@ \u5f15\u7528\u594f\u6298\uff0c/ \u4f20\u5524\u6307\u4ee4\uff09';
   const SEARCH_ZH = '\u68c0\u7d22\u5178\u7c4d\u6216\u8f93\u5165\u7f51\u5740';
@@ -515,6 +622,7 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
 
   const origText = new WeakMap();
   const origPH = new WeakMap();
+  const origAttr = new WeakMap();
 
   function applyLocalization(active) {
     if (!document.body) return;
@@ -535,6 +643,38 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
         } else if (/^Ask anything, @ to mention/i.test(t)) {
           if (!origText.has(nd)) origText.set(nd, raw);
           nd.nodeValue = PLACEHOLDER_ZH;
+        } else if (
+          t.length <= 60 &&
+          (
+            /^(Hey\s+[^,]+,|Good to see you|Welcome back|Good (morning|afternoon|evening)|Hello\s+[^,]+,|Hi\s+[^,]+,)/i.test(t) ||
+            /(what should we build|what's next|where should we|what are we building|let's pick up|ready to dive|\u63a5\u4e0b\u6765\u505a\u4ec0\u4e48|\u6211\u4eec\u4ece\u54ea\u91cc\u7ee7\u7eed)/i.test(t)
+          )
+        ) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = PICKED_GREETING_ZH;
+        } else if (/^(\d+)\s+files?\s+changed$/i.test(t)) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = raw.replace(/^(\s*)(\d+)\s+files?\s+changed(\s*)$/i, '$1\u5377\u5b97\u53d8\u52a8 $2 \u4efd$3');
+        } else if (/^Today\b/i.test(t)) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = raw.replace(/\bToday\b/i, '\u4eca\u65e5');
+        } else if (/^\d+[mhd]\s+ago$/i.test(t) || /\b(turns|steps|Cache|Syncing|ago)\b/.test(t) && t.length <= 52) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = raw
+            .replace(/\bturns\b/g, '\u8f6e')
+            .replace(/\bsteps\b/g, '\u6b65')
+            .replace(/\bCache\b/g, '\u7f13\u5b58')
+            .replace(/\bSyncing\b/g, '\u540c\u6b65\u4e2d')
+            .replace(/\bjust now\b/gi, '\u65b9\u624d')
+            .replace(/(\d+)m ago\b/g, '$1\u5206\u949f\u524d')
+            .replace(/(\d+)h ago\b/g, '$1\u5c0f\u65f6\u524d')
+            .replace(/(\d+)d ago\b/g, '$1\u5929\u524d');
+        } else if (/\s+finished$/i.test(t) && t.length <= 60) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = raw.replace(/(\s+)finished(\s*)$/i, '$1\u5df2\u7ae3$2');
+        } else if (/^Gemini\s+(Helium|Neon|Carbon|Hydrogen)\b/i.test(t)) {
+          if (!origText.has(nd)) origText.set(nd, raw);
+          nd.nodeValue = translateModelPhrase(raw);
         }
       } else if (origText.has(nd)) {
         nd.nodeValue = origText.get(nd);
@@ -551,6 +691,34 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
       } else if (origPH.has(inp)) {
         inp.placeholder = origPH.get(inp);
         origPH.delete(inp);
+      }
+    });
+
+    // Translate button tooltips & aria-labels (fully reversible!)
+    document.querySelectorAll('[title], [aria-label]').forEach((el) => {
+      for (const attr of ['title', 'aria-label']) {
+        const val = el.getAttribute(attr);
+        if (!val) continue;
+        if (active) {
+          let next = null;
+          if (ZH_MAP.has(val)) next = ZH_MAP.get(val);
+          else if (/^Turn\s+(\d+)\s+of\s+(\d+)$/i.test(val)) next = val.replace(/^Turn\s+(\d+)\s+of\s+(\d+)$/i, '\u7b2c $1 / $2 \u8f6e');
+          else if (/^Select model, current:\s*/i.test(val)) next = '\u62e9\u9009\u90e8\u81e3\u6a21\u578b\uff0c\u5f53\u524d\uff1a' + translateModelPhrase(val.replace(/^Select model, current:\s*/i, ''));
+          else if (/^Agent permissions preset selector, current:\s*/i.test(val)) next = '\u6743\u9650\u9884\u8bbe\uff0c\u5f53\u524d\uff1a' + (ZH_MAP.get(val.replace(/^Agent permissions preset selector, current:\s*/i, '')) || val.replace(/^Agent permissions preset selector, current:\s*/i, ''));
+          else if (/^Conversation:\s*/i.test(val)) next = '\u594f\u5bf9\uff1a' + val.replace(/^Conversation:\s*/i, '');
+          if (next && next !== val) {
+            let map = origAttr.get(el);
+            if (!map) { map = {}; origAttr.set(el, map); }
+            if (!(attr in map)) map[attr] = val;
+            el.setAttribute(attr, next);
+          }
+        } else {
+          const map = origAttr.get(el);
+          if (map && attr in map) {
+            el.setAttribute(attr, map[attr]);
+            delete map[attr];
+          }
+        }
       }
     });
   }
