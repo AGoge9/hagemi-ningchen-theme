@@ -5,14 +5,14 @@
   "mode": "dark",
   "seeds": {
     "background": "#1b0e12",
-    "foreground": "#f5ebd9",
+    "foreground": "#f0e6d4",
     "primary": "#f0c45e",
     "primaryForeground": "#1c0d0a",
-    "codeForeground": "#f7d27a",
+    "codeForeground": "#ecd5a4",
     "sidebar": "#2a1115",
     "card": "#36171b",
     "homeGlow": "#f0c45e52",
-    "border": "#f0c4646e",
+    "border": "#e6bc644d",
     "cardBorder": "#f5cd7599",
     "link": "#8fd0f5",
     "success": "#7ed6aa",
@@ -52,7 +52,7 @@
     "chat": {
       "src": "assets/chat.jpg",
       "rendering": "auto",
-      "opacity": 0.95
+      "opacity": 0.46
     },
     "chatColumn": {
       "src": "assets/chat-column.svg",

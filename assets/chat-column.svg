@@ -12,21 +12,32 @@
       <stop offset="100%" stop-color="#160f14" stop-opacity="0"/>
     </linearGradient>
 
+    <!-- Feathered dark crimson-lacquer center reading veil -->
+    <linearGradient id="readingVeil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#180a0f" stop-opacity="0"/>
+      <stop offset="7%" stop-color="#180a0f" stop-opacity="0.34"/>
+      <stop offset="16%" stop-color="#180a0f" stop-opacity="0.48"/>
+      <stop offset="50%" stop-color="#180a0f" stop-opacity="0.52"/>
+      <stop offset="84%" stop-color="#180a0f" stop-opacity="0.48"/>
+      <stop offset="93%" stop-color="#180a0f" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#180a0f" stop-opacity="0"/>
+    </linearGradient>
+
     <!-- Outer burnished gold rail -->
     <linearGradient id="goldRail" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#e6b85c" stop-opacity="0"/>
-      <stop offset="6%" stop-color="#e6b85c" stop-opacity="0.58"/>
-      <stop offset="50%" stop-color="#f5d285" stop-opacity="0.44"/>
-      <stop offset="94%" stop-color="#e6b85c" stop-opacity="0.56"/>
+      <stop offset="6%" stop-color="#e6b85c" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#f5d285" stop-opacity="0.26"/>
+      <stop offset="94%" stop-color="#e6b85c" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#e6b85c" stop-opacity="0"/>
     </linearGradient>
 
     <!-- Inner vermilion lacquer rail -->
     <linearGradient id="vermilionRail" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#d44e42" stop-opacity="0"/>
-      <stop offset="8%" stop-color="#d44e42" stop-opacity="0.50"/>
-      <stop offset="50%" stop-color="#b5372d" stop-opacity="0.34"/>
-      <stop offset="92%" stop-color="#d44e42" stop-opacity="0.48"/>
+      <stop offset="8%" stop-color="#d44e42" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#b5372d" stop-opacity="0.18"/>
+      <stop offset="92%" stop-color="#d44e42" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#d44e42" stop-opacity="0"/>
     </linearGradient>
 
@@ -71,31 +82,34 @@
 
     <!-- Subtle lantern glow top & vermilion ember bottom -->
     <radialGradient id="topGlow" cx="50%" cy="3%" r="52%">
-      <stop offset="0%" stop-color="#e6b85c" stop-opacity="0.09"/>
+      <stop offset="0%" stop-color="#e6b85c" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#160f14" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="botGlow" cx="50%" cy="97%" r="52%">
-      <stop offset="0%" stop-color="#d44e42" stop-opacity="0.08"/>
+      <stop offset="0%" stop-color="#d44e42" stop-opacity="0.02"/>
       <stop offset="100%" stop-color="#160f14" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <style>
     @keyframes lanternPulse {
-      0%, 100% { opacity: 0.34; }
-      50%      { opacity: 0.85; }
+      0%, 100% { opacity: 0.26; }
+      50%      { opacity: 0.38; }
     }
     @keyframes goldDrift {
-      0%, 100% { opacity: 0.24; }
-      50%      { opacity: 0.68; }
+      0%, 100% { opacity: 0.26; }
+      50%      { opacity: 0.38; }
     }
-    .lp-a { animation: lanternPulse 6.8s ease-in-out infinite; }
-    .lp-b { animation: goldDrift 9.2s ease-in-out -3.1s infinite; }
-    .lp-c { animation: lanternPulse 8.0s ease-in-out -1.8s infinite; }
+    .lp-a { animation: lanternPulse 18s ease-in-out infinite; }
+    .lp-b { animation: goldDrift 22s ease-in-out -3.1s infinite; }
+    .lp-c { animation: lanternPulse 18s ease-in-out -1.8s infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .lp-a, .lp-b, .lp-c { animation: none; opacity: 0.52; }
+      .lp-a, .lp-b, .lp-c { animation: none; opacity: 0.32; }
     }
   </style>
+
+  <!-- Feathered dark crimson-lacquer center reading veil -->
+  <rect x="0" y="0" width="864" height="1600" fill="url(#readingVeil)"/>
 
   <!-- Soft ambient palace lantern glows -->
   <rect x="0" y="0" width="864" height="1600" fill="url(#topGlow)"/>
@@ -107,10 +121,10 @@
 
   <!-- Huiwen geometric lattice along outer edges -->
   <g mask="url(#mHuiL)">
-    <rect x="0" y="0" width="56" height="1600" fill="url(#huiwen)" opacity="0.78"/>
+    <rect x="0" y="0" width="56" height="1600" fill="url(#huiwen)" opacity="0.52"/>
   </g>
   <g mask="url(#mHuiR)">
-    <rect x="808" y="0" width="56" height="1600" fill="url(#huiwen)" opacity="0.78"/>
+    <rect x="808" y="0" width="56" height="1600" fill="url(#huiwen)" opacity="0.52"/>
   </g>
 
   <!-- Double imperial scroll borders: outer gold + inner vermilion -->
@@ -127,14 +141,14 @@
   <use href="#ruyiCorner" transform="translate(848, 1530) scale(-1, -1)" stroke="#e6b85c" stroke-opacity="0.44"/>
 
   <!-- Crisp vermilion imperial seal stamps (chancellor's cat-ear + star chop) -->
-  <g transform="translate(36, 800)" opacity="0.76">
+  <g transform="translate(36, 800)" opacity="0.38">
     <rect x="-10" y="-10" width="20" height="20" rx="2.8" fill="url(#sealGrad)" fill-opacity="0.84" stroke="#f0c874" stroke-opacity="0.65" stroke-width="0.9"/>
     <path d="M -5.4,1.6 L -4.5,-4.4 L -1.1,-1.1 L 1.1,-1.1 L 4.5,-4.4 L 5.4,1.6 C 5.4,4.5 3.0,6.0 0,6.0 C -3.0,6.0 -5.4,4.5 -5.4,1.6 Z"
           fill="none" stroke="#fae5b4" stroke-opacity="0.92" stroke-width="0.95"/>
     <circle cx="-1.9" cy="1.9" r="0.85" fill="#fae5b4"/>
     <circle cx="1.9" cy="1.9" r="0.85" fill="#fae5b4"/>
   </g>
-  <g transform="translate(828, 800)" opacity="0.76">
+  <g transform="translate(828, 800)" opacity="0.38">
     <rect x="-10" y="-10" width="20" height="20" rx="2.8" fill="url(#sealGrad)" fill-opacity="0.84" stroke="#f0c874" stroke-opacity="0.65" stroke-width="0.9"/>
     <use href="#geminiStar" transform="scale(0.60)" fill="#fae5b4"/>
   </g>
