@@ -22,6 +22,475 @@
  *   __PALACE__.lang('zh' | 'orig')
  */
 (() => {
+  function isSwarmDoc(d) {
+    if (!d) return false;
+    return Boolean(
+      d.getElementById('hive') ||
+      d.getElementById('tab-graph') ||
+      d.getElementById('swarm-title') ||
+      (d.title === 'Swarm' && d.getElementById('board'))
+    );
+  }
+  const IS_SWARM_UI = isSwarmDoc(document);
+
+  function initSwarmPalace(doc, win) {
+    doc = doc || document;
+    win = win || window;
+    const SWARM_STYLE_ID = 'agy-palace-swarm-style';
+    const prev = doc.getElementById(SWARM_STYLE_ID);
+    if (prev) prev.remove();
+
+    const SWARM_SPRITES = {
+    emperor: '',
+    han: '',
+    tang: '',
+    song: '',
+    ming: '',
+    qing: ''
+    };
+    const DYNASTY_POOL = ['han', 'tang', 'song', 'ming', 'qing'];
+    const SWARM_IMGS = {};
+    let swarmReadyCount = 0;
+
+    function pickDynasty(name) {
+      const s = String(name || '').trim();
+      const lower = s.toLowerCase();
+      const lead = ((win.SwarmHive && win.SwarmHive.leadName) || 'coordinator').toLowerCase();
+      if (!s || lower === 'coordinator' || lower === lead) return 'emperor';
+      if (/verif|audit|review|check|guard|sec|lint|test/.test(lower)) return 'ming';
+      if (/monitor|watch|timer|sched/.test(lower)) return 'qing';
+      let h = 7;
+      for (let i = 0; i < s.length; i++) h = ((h * 31) + s.charCodeAt(i)) >>> 0;
+      return DYNASTY_POOL[h % DYNASTY_POOL.length];
+    }
+
+    function drawStar(ctx, cx, cy, r, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(cx - r, cy, r * 2 + 1, 1);
+      ctx.fillRect(cx, cy - r, 1, r * 2 + 1);
+      if (r >= 3) {
+        ctx.fillRect(cx - 1, cy - 1, 3, 3);
+      }
+    }
+
+    function drawPixelZ(ctx, x, y, col) {
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, 5, 1);
+      ctx.fillRect(x + 3, y + 1, 1, 1);
+      ctx.fillRect(x + 2, y + 2, 1, 1);
+      ctx.fillRect(x + 1, y + 3, 1, 1);
+      ctx.fillRect(x, y + 4, 5, 1);
+    }
+
+    function drawHagemiFrame(cv, dynasty, st, frame) {
+      const S = 96;
+      if (cv.width !== S) cv.width = S;
+      if (cv.height !== S) cv.height = S;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, S, S);
+      const img = SWARM_IMGS[dynasty];
+      if (!img || !img.complete || !img.naturalWidth) return false;
+
+      const s = String(st || 'working').toLowerCase();
+      const isWorking = s === 'working' || s === 'needs_you';
+      const isWaiting = s === 'waiting_on';
+      const isResting = s === 'parked' || s === 'landed';
+
+      ctx.save();
+      if (isResting) ctx.globalAlpha = 0.88;
+      const dy = (isWorking && frame === 1) ? -3 : (isWaiting && frame === 1) ? -1 : 0;
+      ctx.drawImage(img, 0, dy, S, S);
+      ctx.restore();
+
+      if (isWorking) {
+        if (frame === 1) {
+          drawStar(ctx, 13, 14, 3, '#fae09b');
+          drawStar(ctx, 83, 20, 2, '#f0c45e');
+        } else {
+          drawStar(ctx, 16, 20, 2, '#f0c45e');
+          drawStar(ctx, 81, 12, 3, '#fae09b');
+        }
+      } else if (isWaiting) {
+        ctx.fillStyle = frame === 1 ? '#f5be66' : '#c9973e';
+        ctx.fillRect(76, 12 - frame * 2, 6, 6);
+        ctx.fillStyle = '#fae8b4';
+        ctx.fillRect(78, 14 - frame * 2, 2, 2);
+      } else if (isResting) {
+        const shift = frame === 1 ? -3 : 0;
+        drawPixelZ(ctx, 73, 12 + shift, '#e6d4b5');
+        drawPixelZ(ctx, 82, 5 + shift, '#b8a088');
+      }
+      return true;
+    }
+
+    function paintHagemiSprites() {
+      doc.querySelectorAll('.beewrap').forEach((w) => {
+        const bee = w.dataset.bee || (w.closest('[data-n]') && w.closest('[data-n]').dataset.n) || '';
+        const st = w.dataset.state || (w.closest('.beebox') && w.closest('.beebox').dataset.state) || 'working';
+        const d = pickDynasty(bee);
+        const key = d + '|' + st + '|' + (SWARM_IMGS[d] && SWARM_IMGS[d].complete ? '1' : '0');
+        if (w.dataset.hagemiKey === key) return;
+        const canvases = w.querySelectorAll('canvas');
+        if (canvases.length < 2) return;
+        const ok0 = drawHagemiFrame(canvases[0], d, st, 0);
+        const ok1 = drawHagemiFrame(canvases[1], d, st, 1);
+        if (ok0 && ok1) w.dataset.hagemiKey = key;
+      });
+
+      doc.querySelectorAll('.hv-row img, .msg-av.bee img, .o2-onb-i img, img[data-hagemi-name]').forEach((img) => {
+        if (img.dataset.hagemiPatched === '1') return;
+        let name = img.dataset.hagemiName || '';
+        if (!name) {
+          const row = img.closest('[data-n]');
+          if (row) name = row.dataset.n || '';
+        }
+        if (!name) {
+          const rowText = img.closest('.msg, .post, .o2-mrow, .o2-onb-i, li');
+          if (rowText) {
+            const authorEl = rowText.querySelector('.author, .msg-author, b');
+            if (authorEl) name = (authorEl.textContent || '').replace(/^@/, '').trim();
+          }
+        }
+        if (!name && img.closest('.coord, .o2-mcoord')) name = 'coordinator';
+        const d = pickDynasty(name);
+        if (SWARM_SPRITES[d] && img.src !== SWARM_SPRITES[d]) {
+          img.src = SWARM_SPRITES[d];
+          img.dataset.hagemiPatched = '1';
+        }
+      });
+    }
+
+    function patchSwarmHiveApi() {
+      const sh = win.SwarmHive;
+      if (!sh || sh.__hagemiPatched) return;
+      sh.__hagemiPatched = true;
+      sh.beeSrc = function(name) {
+        return SWARM_SPRITES[pickDynasty(name)];
+      };
+      sh.avatarHtml = function(name) {
+        const lead = sh.leadName || 'coordinator';
+        const n = (name === lead) ? 'coordinator' : String(name || '?');
+        const src = SWARM_SPRITES[pickDynasty(n)];
+        return '<span class="msg-av bee hagemi-av" aria-hidden="true"><img src="' + src + '" alt="" width="24" height="24" data-hagemi-patched="1"></span>';
+      };
+    }
+
+    const SWARM_CSS = `
+      :root,
+      :root[data-theme="dark"] {
+        --sw-bg: #190b0f;
+        --sw-card: #271116;
+        --sw-secondary: #38181f;
+        --sw-muted: #210e13;
+        --sw-fg: #f0e6d4;
+        --sw-fg-2: #e2d4bc;
+        --sw-fg-muted: #c8b49e;
+        --sw-fg-faint: #947e6c;
+        --sw-border: rgba(230, 188, 100, 0.24);
+        --sw-card-border: rgba(230, 188, 100, 0.34);
+        --sw-primary: #e6bc64;
+        --sw-primary-fg: #1d0d0a;
+        --sw-success: #7ed6aa;
+        --sw-warning: #f0c45e;
+        --sw-error: #e87266;
+        --sw-hover: rgba(240, 196, 94, 0.10);
+        --sw-press: rgba(240, 196, 94, 0.18);
+        --sw-ring: rgba(240, 196, 94, 0.65);
+        --sw-line: rgba(230, 188, 100, 0.20);
+        --sw-fill: rgba(230, 188, 100, 0.12);
+        --sw-field: rgba(24, 10, 14, 0.72);
+        --sw-font: "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", "Kaiti SC", "STKaiti", "KaiTi", serif;
+        --palace-bold-font: "LXGW WenKai Medium", "LXGW WenKai", "\u971e\u9e5c\u6587\u6977", serif;
+      }
+      html, body {
+        background: #190b0f !important;
+        color: #f0e6d4 !important;
+        font-family: var(--sw-font) !important;
+        font-synthesis-weight: none;
+        -webkit-text-stroke: 0;
+      }
+      body :is(h1, h2, h3, h4, b, strong, .swarm-title, .hv-t, .tab.active):not(pre):not(code):not(pre *):not(code *) {
+        font-family: var(--palace-bold-font) !important;
+        font-weight: 400 !important;
+        font-synthesis-weight: none;
+      }
+      .pane .o2 {
+        --o2-card: #271116;
+        --o2-border: rgba(230, 188, 100, 0.34);
+        --o2-fg: #f0e6d4;
+        --o2-fg2: #e2d4bc;
+        --o2-muted: #c8b49e;
+        --o2-secondary: #38181f;
+        --o2-hover: rgba(240, 196, 94, 0.10);
+        --o2-warn: #f0c45e;
+        --o2-ok: #7ed6aa;
+        --o2-bad: #e87266;
+        --o2-info: #e6bc64;
+        --o2-faint: #947e6c;
+      }
+      .header {
+        background: linear-gradient(180deg, #2a1116 0%, #1d0c10 100%) !important;
+        border-bottom: 1px solid rgba(230, 188, 100, 0.32) !important;
+      }
+      .tabs .tab.active {
+        color: #f6dc9b !important;
+        border-bottom-color: #e6bc64 !important;
+      }
+      .pane .hv-cell {
+        fill: #271116 !important;
+        stroke: rgba(230, 188, 100, 0.42) !important;
+      }
+      .pane .hv-cell.hub {
+        fill: #34161c !important;
+        stroke: #e6bc64 !important;
+        stroke-width: 1.6 !important;
+      }
+      .pane .hv-cell.full {
+        fill: color-mix(in srgb, #7ed6aa 12%, #271116) !important;
+        stroke: rgba(126, 214, 170, 0.56) !important;
+      }
+      .pane .hv-cell.sel {
+        fill: #3d1920 !important;
+      }
+      .pane .hv-prog {
+        stroke: #7ed6aa !important;
+      }
+      .pane .hv-t {
+        fill: #f5ebd9 !important;
+        font-family: var(--palace-bold-font) !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.04em;
+      }
+      .pane .hv-n {
+        fill: #c8b49e !important;
+      }
+      .pane .hv-ln.beam {
+        stroke: #e6bc64 !important;
+        opacity: 0.65 !important;
+      }
+      .pane .hv-bd {
+        fill: #f6dc9b !important;
+      }
+      .pane .hv-ln.wait,
+      .pane .hv-ah {
+        stroke: #f0c45e !important;
+        fill: #f0c45e !important;
+      }
+      .pane .hv-key i:not(.hv-kd):not(.hv-kw):not(.hv-sw) {
+        border-top-color: #e6bc64 !important;
+      }
+      .pane .hv-key i.hv-kd {
+        border-top-color: #7ed6aa !important;
+      }
+      /* Square standing Hagemi sprite boxes (never squished!) */
+      .pane .beebox { width: 96px; height: 96px; }
+      .pane .hv-bee .beebox { width: 54px; height: 54px; }
+      .pane .hv-bee.sz-q .beebox { width: 74px; height: 74px; }
+      .pane .hv-bee.sz-xs .beebox { width: 26px; height: 26px; }
+      .pane .o2-tile .beebox,
+      .pane .o2-mav.bee .beebox { width: 46px; height: 46px; }
+      .pane .o2-tile.lg .beebox { width: 68px; height: 68px; }
+      .pane .o2-wchip.bee .beebox,
+      .pane .o2-swarm .o2-sb .beebox { width: 24px; height: 24px; }
+      .pane .hv-bee .gsh,
+      .pane .beebox .gsh { display: none !important; }
+      .pane .hv-bee.wait .beewrap { rotate: -5deg; }
+      .pane .hv-nm {
+        color: #dfd0b8 !important;
+        max-width: 78px !important;
+        font-size: 10.5px !important;
+      }
+      .pane .beewrap canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      .pane .beebox[data-state="working"] .beewrap canvas:nth-child(1),
+      .pane .beebox[data-state="needs_you"] .beewrap canvas:nth-child(1) {
+        animation: flap-hide 0.55s steps(1, end) infinite !important;
+      }
+      .pane .beebox[data-state="working"] .beewrap canvas:nth-child(2),
+      .pane .beebox[data-state="needs_you"] .beewrap canvas:nth-child(2) {
+        animation: flap 0.55s steps(1, end) infinite !important;
+      }
+      .pane .beebox[data-state="waiting_on"] .beewrap canvas:nth-child(1) {
+        animation: flap-hide 1.2s steps(1, end) infinite !important;
+      }
+      .pane .beebox[data-state="waiting_on"] .beewrap canvas:nth-child(2) {
+        animation: flap 1.2s steps(1, end) infinite !important;
+      }
+      .pane .beebox[data-state="parked"] .beewrap canvas:nth-child(1),
+      .pane .beebox[data-state="landed"] .beewrap canvas:nth-child(1) {
+        animation: flap-hide 1.8s steps(1, end) infinite !important;
+      }
+      .pane .beebox[data-state="parked"] .beewrap canvas:nth-child(2),
+      .pane .beebox[data-state="landed"] .beewrap canvas:nth-child(2) {
+        animation: flap 1.8s steps(1, end) infinite !important;
+      }
+      .pane .hv-row img {
+        width: 44px !important;
+        height: 44px !important;
+        object-fit: contain !important;
+      }
+      .pane .msg-av.bee img,
+      .pane .o2-onb-i img {
+        width: 24px !important;
+        height: 24px !important;
+        object-fit: contain !important;
+      }
+      .pane .o2-mav.bee,
+      .pane .msg-av.bee,
+      .pane .o2-onb-i {
+        background: rgba(54, 22, 28, 0.85) !important;
+        border: 1px solid rgba(230, 188, 100, 0.36) !important;
+        border-radius: 8px !important;
+      }
+      .pill-btn.on {
+        background: rgba(126, 214, 170, 0.14) !important;
+        border-color: rgba(126, 214, 170, 0.45) !important;
+        color: #9be4bf !important;
+      }
+      .segmented {
+        background: #220e13 !important;
+        border: 1px solid rgba(230, 188, 100, 0.28) !important;
+      }
+      .segmented button.on {
+        background: #3d1920 !important;
+        color: #f6dc9b !important;
+      }
+      .o2-card, .hv-card, .card, .msg {
+        background: #241015 !important;
+        border-color: rgba(230, 188, 100, 0.26) !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pane .beewrap canvas { animation: none !important; }
+      }
+    `;
+
+    const stEl = doc.createElement('style');
+    stEl.id = SWARM_STYLE_ID;
+    stEl.textContent = SWARM_CSS;
+    doc.head.appendChild(stEl);
+
+    const SWARM_ZH_MAP = new Map([
+      ['Overview', '\u671d\u5802\u603b\u89c8'],
+      ['Board', '\u594f\u6298\u677f'],
+      ['Members', '\u90e8\u81e3'],
+      ['Graph', '\u671d\u5802\u8702\u5de2'],
+      ['Raw', '\u539f\u5377'],
+      ['Working', '\u529e\u5dee\u4e2d'],
+      ['Coordinator', '\u965b\u4e0b\u00b7\u4e3b\u653f'],
+      ['Done', '\u5df2\u7ae3'],
+      ['Resting', '\u5019\u65e8\u4f11\u6c90'],
+      ['Blocked', '\u53d7\u963b'],
+      ['Waiting', '\u5019\u65e8'],
+      ['Idle', '\u5019\u65e8\u4e2d'],
+      ['Live', '\u5b9e\u65f6'],
+      ['Hive', '\u671d\u5802\u9635'],
+      ['Mentions', '\u4f20\u65e8\u7f51'],
+      ['Even pacing', '\u5300\u901f\u56de\u653e'],
+      ['Tasks done', '\u5df2\u7ae3\u5dee\u4e8b'],
+      ['Message just sent', '\u65b0\u53d1\u594f\u65e8'],
+      ['Waiting on', '\u5019\u590d\u4e2d'],
+      ['Follow', '\u968f\u65b0\u6eda\u52a8'],
+      ['Latest', '\u6700\u65b0\u594f\u6298'],
+      ['Running', '\u529e\u5dee\u4e2d'],
+      ['Planned', '\u5f85\u529e\u5dee\u4e8b'],
+      ['From anyone', '\u4e0d\u9650\u5448\u594f\u8005'],
+      ['To anyone', '\u4e0d\u9650\u53d7\u65e8\u8005'],
+      ['All channels', '\u5168\u90e8\u594f\u53f0'],
+      ['Filters', '\u7b5b\u9009'],
+      ['Close', '\u5173\u95ed'],
+    ]);
+
+    function translateSwarmText() {
+      if (!doc.body) return;
+      const w = doc.createTreeWalker(doc.body, 4);
+      let nd;
+      while ((nd = w.nextNode())) {
+        const pe = nd.parentElement;
+        if (!pe || pe.closest('pre, code, .hv-nm, .msg-body, .post-body, .o2-mnow, .o2-tt')) continue;
+        const raw = nd.nodeValue || '';
+        const t = raw.trim();
+        if (!t || t.length > 48) continue;
+        let next = null;
+        if (SWARM_ZH_MAP.has(t)) next = SWARM_ZH_MAP.get(t);
+        else if (/^(\d+)\s+of\s+(\d+)\s+done$/i.test(t)) next = t.replace(/^(\d+)\s+of\s+(\d+)\s+done$/i, '\u5df2\u7ae3 $1 / $2');
+        else if (/^(\d+)\s+posts?$/i.test(t)) next = t.replace(/^(\d+)\s+posts?$/i, '$1 \u4efd\u594f\u6298');
+        else if (/^over\s+(.+)$/i.test(t)) next = t.replace(/^over\s+(.+)$/i, '\u5386\u65f6 $1');
+        if (next && next !== t) nd.nodeValue = raw.replace(t, next);
+      }
+      doc.querySelectorAll('input[placeholder="Search"]').forEach((inp) => {
+        inp.placeholder = '\u68c0\u7d22\u594f\u6298';
+      });
+      doc.querySelectorAll('option').forEach((opt) => {
+        const t = (opt.textContent || '').trim();
+        if (SWARM_ZH_MAP.has(t)) opt.textContent = SWARM_ZH_MAP.get(t);
+      });
+    }
+
+    function syncSwarmAll() {
+      patchSwarmHiveApi();
+      paintHagemiSprites();
+      translateSwarmText();
+    }
+
+    Object.keys(SWARM_SPRITES).forEach((k) => {
+      const im = new win.Image();
+      im.onload = () => {
+        swarmReadyCount += 1;
+        if (swarmReadyCount >= 1) paintHagemiSprites();
+      };
+      im.src = SWARM_SPRITES[k];
+      SWARM_IMGS[k] = im;
+    });
+
+    syncSwarmAll();
+    let swarmTimer = 0;
+    const swarmObs = new win.MutationObserver(() => {
+      clearTimeout(swarmTimer);
+      swarmTimer = setTimeout(syncSwarmAll, 60);
+    });
+    swarmObs.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state', 'data-bee', 'data-art'] });
+
+    win.__PALACE_SWARM__ = {
+      sprites: SWARM_SPRITES,
+      pickDynasty,
+      refresh: syncSwarmAll,
+    };
+    console.log('[PALACE SWARM] ON | 6 dynasty Hagemis active');
+  }
+
+  function hookSwarmIframes() {
+    document.querySelectorAll('iframe').forEach((ifr) => {
+      if (!ifr.dataset.palaceFrameHooked) {
+        ifr.dataset.palaceFrameHooked = '1';
+        ifr.addEventListener('load', () => {
+          setTimeout(hookSwarmIframes, 80);
+          setTimeout(hookSwarmIframes, 350);
+        });
+      }
+      try {
+        const d = ifr.contentDocument;
+        const w = ifr.contentWindow;
+        if (d && w && !w.__PALACE_SWARM__ && isSwarmDoc(d)) {
+          initSwarmPalace(d, w);
+        }
+      } catch (_e) {}
+    });
+  }
+
+  if (window.top !== window) {
+    if (IS_SWARM_UI && !window.__PALACE_SWARM__) {
+      initSwarmPalace(document, window);
+    }
+    return;
+  }
+  if (IS_SWARM_UI) {
+    if (!window.__PALACE_SWARM__) initSwarmPalace(document, window);
+    return;
+  }
+
   const STYLE_ID = 'agy-palace-chrome-style';
   const SEAL_ID = 'agy-palace-seal-toggle';
   const TOP_ID = 'agy-palace-top-beam';
@@ -1014,6 +1483,7 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
   let syncTimer = 0;
   let lastTitle = document.title;
   const obs = new MutationObserver(() => {
+    hookSwarmIframes();
     if (document.documentElement.getAttribute('data-agy-palace') !== 'on') return;
     tagDarkPopovers();
     clearTimeout(syncTimer);
@@ -1107,4 +1577,5 @@ html[data-agy-palace="on"][data-agy-edict="dark"] .surface-composer-card[data-ch
   };
 
   window.__PALACE__.on({ edict: 'yellow', font: 'kai', lang: 'zh' });
+  hookSwarmIframes();
 })();

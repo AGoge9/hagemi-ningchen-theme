@@ -1,8 +1,8 @@
 {
   "name": "hagemi-palace-theme",
   "displayName": "Hagemi Palace",
-  "description": "Imperial night-court dark theme for Antigravity featuring a first-person Dragon Throne audience-hall wallpaper, Chancellor Hagemi (Gemini catgirl), memorial-scroll borders, plus an optional Forbidden City chrome enhancement (dual dragon pillars, Hexi cornice top bar, and imperial yellow edict composer).",
-  "version": "1.0.0",
+  "description": "Forbidden City Morning Court dark theme for Antigravity featuring canonical Hagemi (Gemini catgirl) Taihedian morning audience wallpapers, eye-friendly LXGW WenKai Regular typography, feathered chat reading veil, inline code pills, soft antique Xuan yellow edict composer, Swarm 6-dynasty Hagemi pixel sprites with crimson-gold court styling, and reversible Chinese court localization.",
+  "version": "1.1.0",
   "license": "MIT (code), CC-BY-NC-SA-4.0 (art)",
-  "keywords": ["theme", "dark", "palace", "imperial", "gemini", "hagemi", "chinese-style"]
+  "keywords": ["theme", "dark", "palace", "imperial", "gemini", "hagemi", "swarm", "chinese-style"]
 }

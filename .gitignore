@@ -1,6 +1,23 @@
+# Antigravity official / binary / backup files (never commit)
+*.asar
+*.asar.*
+*.orig
+*.bak
+*.tmp
+builtin/
+resources/
+
+# Python cache
 __pycache__/
 *.pyc
-*.bak
-*.log
+*.pyo
+
+# OS / Editor / Node clutter
 .DS_Store
 Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.swp
+node_modules/
